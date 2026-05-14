@@ -1,0 +1,1944 @@
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 1  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000182 ;     0.042423 ;     0.042749 ;    0.992 ; OK
+  2     ;     0.000173 ;     0.038820 ;     0.038769 ;    1.001 ; OK
+  3     ;     0.000175 ;     0.043203 ;     0.043026 ;    1.004 ; OK
+  4     ;     0.000174 ;     0.039646 ;     0.039579 ;    1.002 ; OK
+  5     ;     0.000173 ;     0.043028 ;     0.042613 ;    1.010 ; OK
+  6     ;     0.000166 ;     0.043000 ;     0.043022 ;    0.999 ; OK
+  7     ;     0.000175 ;     0.036338 ;     0.036080 ;    1.007 ; OK
+  8     ;     0.000190 ;     0.039643 ;     0.040110 ;    0.988 ; OK
+  9     ;     0.000199 ;     0.042553 ;     0.043371 ;    0.981 ; OK
+  10    ;     0.000172 ;     0.043184 ;     0.043241 ;    0.999 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000178 ;     0.041184 ;     0.041256 ;    0.998 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000178 ; s   ;   0.4% ; of T(1 thr) |   0.4% ; of T(N thr)
+Avg time  (1 thread )     : 0.041184 ; s   ; 97.13 ; MEPS
+Avg time  (1 threads)    : 0.041256 ; s   ; 96.96 ; MEPS
+Avg histogram speedup     : 0.998x
+
+  Parallel efficiency:
+    with nthreads   ( 1) :  99.8%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 2  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000182 ;     0.042015 ;     0.033005 ;    1.273 ; OK
+  2     ;     0.000184 ;     0.038440 ;     0.028825 ;    1.334 ; OK
+  3     ;     0.000189 ;     0.041479 ;     0.032649 ;    1.270 ; OK
+  4     ;     0.000167 ;     0.038931 ;     0.030588 ;    1.273 ; OK
+  5     ;     0.000193 ;     0.042388 ;     0.032669 ;    1.297 ; OK
+  6     ;     0.000168 ;     0.042369 ;     0.031980 ;    1.325 ; OK
+  7     ;     0.000173 ;     0.036833 ;     0.030526 ;    1.207 ; OK
+  8     ;     0.000176 ;     0.039461 ;     0.029897 ;    1.320 ; OK
+  9     ;     0.000173 ;     0.042930 ;     0.032254 ;    1.331 ; OK
+  10    ;     0.000192 ;     0.041815 ;     0.032365 ;    1.292 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000180 ;     0.040666 ;     0.031476 ;    1.292 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000180 ; s   ;   0.4% ; of T(1 thr) |   0.6% ; of T(N thr)
+Avg time  (1 thread )     : 0.040666 ; s   ; 98.36 ; MEPS
+Avg time  (2 threads)    : 0.031476 ; s   ; 127.08 ; MEPS
+Avg histogram speedup     : 1.292x
+
+  Parallel efficiency:
+    with nthreads   ( 2) :  64.6%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 3  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000184 ;     0.042952 ;     0.023173 ;    1.854 ; OK
+  2     ;     0.000167 ;     0.038086 ;     0.021724 ;    1.753 ; OK
+  3     ;     0.000168 ;     0.042833 ;     0.022867 ;    1.873 ; OK
+  4     ;     0.000191 ;     0.039783 ;     0.022360 ;    1.779 ; OK
+  5     ;     0.000172 ;     0.042710 ;     0.023049 ;    1.853 ; OK
+  6     ;     0.000181 ;     0.042904 ;     0.024047 ;    1.784 ; OK
+  7     ;     0.000177 ;     0.036127 ;     0.019841 ;    1.821 ; OK
+  8     ;     0.000170 ;     0.039554 ;     0.022454 ;    1.762 ; OK
+  9     ;     0.000173 ;     0.042675 ;     0.023564 ;    1.811 ; OK
+  10    ;     0.000172 ;     0.042512 ;     0.023941 ;    1.776 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000175 ;     0.041014 ;     0.022702 ;    1.807 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000175 ; s   ;   0.4% ; of T(1 thr) |   0.8% ; of T(N thr)
+Avg time  (1 thread )     : 0.041014 ; s   ; 97.53 ; MEPS
+Avg time  (3 threads)    : 0.022702 ; s   ; 176.19 ; MEPS
+Avg histogram speedup     : 1.807x
+
+  Parallel efficiency:
+    with nthreads   ( 3) :  60.2%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 4  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000205 ;     0.042780 ;     0.021649 ;    1.976 ; OK
+  2     ;     0.000229 ;     0.038035 ;     0.019034 ;    1.998 ; OK
+  3     ;     0.000195 ;     0.042643 ;     0.022065 ;    1.933 ; OK
+  4     ;     0.000207 ;     0.039581 ;     0.021068 ;    1.879 ; OK
+  5     ;     0.000216 ;     0.042636 ;     0.022001 ;    1.938 ; OK
+  6     ;     0.000202 ;     0.042376 ;     0.022282 ;    1.902 ; OK
+  7     ;     0.000195 ;     0.036009 ;     0.022797 ;    1.580 ; OK
+  8     ;     0.000219 ;     0.039486 ;     0.020682 ;    1.909 ; OK
+  9     ;     0.000205 ;     0.042462 ;     0.021456 ;    1.979 ; OK
+  10    ;     0.000197 ;     0.042484 ;     0.021719 ;    1.956 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000207 ;     0.040849 ;     0.021475 ;    1.902 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000207 ; s   ;   0.5% ; of T(1 thr) |   1.0% ; of T(N thr)
+Avg time  (1 thread )     : 0.040849 ; s   ; 97.92 ; MEPS
+Avg time  (4 threads)    : 0.021475 ; s   ; 186.26 ; MEPS
+Avg histogram speedup     : 1.902x
+
+  Parallel efficiency:
+    with nthreads   ( 4) :  47.6%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 5  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000190 ;     0.042568 ;     0.018011 ;    2.363 ; OK
+  2     ;     0.000194 ;     0.038212 ;     0.017073 ;    2.238 ; OK
+  3     ;     0.000169 ;     0.042623 ;     0.017995 ;    2.369 ; OK
+  4     ;     0.000195 ;     0.039872 ;     0.017173 ;    2.322 ; OK
+  5     ;     0.000175 ;     0.042658 ;     0.018100 ;    2.357 ; OK
+  6     ;     0.000210 ;     0.042527 ;     0.017904 ;    2.375 ; OK
+  7     ;     0.000168 ;     0.035826 ;     0.015278 ;    2.345 ; OK
+  8     ;     0.000179 ;     0.040124 ;     0.017556 ;    2.286 ; OK
+  9     ;     0.000176 ;     0.042325 ;     0.018248 ;    2.319 ; OK
+  10    ;     0.000224 ;     0.042773 ;     0.018469 ;    2.316 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000188 ;     0.040951 ;     0.017581 ;    2.329 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000188 ; s   ;   0.5% ; of T(1 thr) |   1.1% ; of T(N thr)
+Avg time  (1 thread )     : 0.040951 ; s   ; 97.68 ; MEPS
+Avg time  (5 threads)    : 0.017581 ; s   ; 227.52 ; MEPS
+Avg histogram speedup     : 2.329x
+
+  Parallel efficiency:
+    with nthreads   ( 5) :  46.6%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 6  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000180 ;     0.043541 ;     0.014178 ;    3.071 ; OK
+  2     ;     0.000174 ;     0.038760 ;     0.011240 ;    3.448 ; OK
+  3     ;     0.000169 ;     0.042805 ;     0.013507 ;    3.169 ; OK
+  4     ;     0.000176 ;     0.039791 ;     0.012668 ;    3.141 ; OK
+  5     ;     0.000181 ;     0.042874 ;     0.013666 ;    3.137 ; OK
+  6     ;     0.000193 ;     0.042548 ;     0.013575 ;    3.134 ; OK
+  7     ;     0.000179 ;     0.036004 ;     0.014014 ;    2.569 ; OK
+  8     ;     0.000172 ;     0.038950 ;     0.012896 ;    3.020 ; OK
+  9     ;     0.000170 ;     0.042523 ;     0.013412 ;    3.170 ; OK
+  10    ;     0.000178 ;     0.042096 ;     0.013480 ;    3.123 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000177 ;     0.040989 ;     0.013264 ;    3.090 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000177 ; s   ;   0.4% ; of T(1 thr) |   1.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.040989 ; s   ; 97.59 ; MEPS
+Avg time  (6 threads)    : 0.013264 ; s   ; 301.58 ; MEPS
+Avg histogram speedup     : 3.090x
+
+  Parallel efficiency:
+    with nthreads   ( 6) :  51.5%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 7  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000192 ;     0.041884 ;     0.013685 ;    3.061 ; OK
+  2     ;     0.000178 ;     0.038738 ;     0.012395 ;    3.125 ; OK
+  3     ;     0.000180 ;     0.041919 ;     0.014073 ;    2.979 ; OK
+  4     ;     0.000186 ;     0.038964 ;     0.012928 ;    3.014 ; OK
+  5     ;     0.000173 ;     0.042478 ;     0.014054 ;    3.022 ; OK
+  6     ;     0.000173 ;     0.042566 ;     0.014096 ;    3.020 ; OK
+  7     ;     0.000171 ;     0.035878 ;     0.011873 ;    3.022 ; OK
+  8     ;     0.000171 ;     0.039476 ;     0.013478 ;    2.929 ; OK
+  9     ;     0.000198 ;     0.042197 ;     0.013527 ;    3.119 ; OK
+  10    ;     0.000173 ;     0.041616 ;     0.013814 ;    3.013 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000180 ;     0.040572 ;     0.013392 ;    3.029 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000180 ; s   ;   0.4% ; of T(1 thr) |   1.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.040572 ; s   ; 98.59 ; MEPS
+Avg time  (7 threads)    : 0.013392 ; s   ; 298.68 ; MEPS
+Avg histogram speedup     : 3.029x
+
+  Parallel efficiency:
+    with nthreads   ( 7) :  43.3%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 8  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;        500000
+     1  ;                       1  ;                       2  ;        500000
+     2  ;                       2  ;                       3  ;        500000
+     3  ;                       3  ;                       4  ;        500000
+     4  ;                       4  ;                       5  ;        500000
+     5  ;                       5  ;                       6  ;        500000
+     6  ;                       6  ;                       7  ;        500000
+     7  ;                       7  ;     9223372036854775807  ;        500000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000188 ;     0.042377 ;     0.012422 ;    3.411 ; OK
+  2     ;     0.000175 ;     0.038227 ;     0.010479 ;    3.648 ; OK
+  3     ;     0.000188 ;     0.042424 ;     0.012241 ;    3.466 ; OK
+  4     ;     0.000177 ;     0.040412 ;     0.012872 ;    3.139 ; OK
+  5     ;     0.000194 ;     0.043013 ;     0.012829 ;    3.353 ; OK
+  6     ;     0.000212 ;     0.042636 ;     0.013336 ;    3.197 ; OK
+  7     ;     0.000178 ;     0.036046 ;     0.013166 ;    2.738 ; OK
+  8     ;     0.000171 ;     0.039633 ;     0.011815 ;    3.354 ; OK
+  9     ;     0.000180 ;     0.041934 ;     0.012392 ;    3.384 ; OK
+  10    ;     0.000209 ;     0.043731 ;     0.015390 ;    2.842 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000187 ;     0.041043 ;     0.012694 ;    3.233 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000187 ; s   ;   0.5% ; of T(1 thr) |   1.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.041043 ; s   ; 97.46 ; MEPS
+Avg time  (8 threads)    : 0.012694 ; s   ; 315.10 ; MEPS
+Avg histogram speedup     : 3.233x
+
+  Parallel efficiency:
+    with nthreads   ( 8) :  40.4%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 1  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000196 ;     0.071403 ;     0.072340 ;    0.987 ; OK
+  2     ;     0.000179 ;     0.072579 ;     0.072795 ;    0.997 ; OK
+  3     ;     0.000184 ;     0.073125 ;     0.073642 ;    0.993 ; OK
+  4     ;     0.000175 ;     0.072090 ;     0.070975 ;    1.016 ; OK
+  5     ;     0.000181 ;     0.072431 ;     0.072866 ;    0.994 ; OK
+  6     ;     0.000175 ;     0.071100 ;     0.071277 ;    0.998 ; OK
+  7     ;     0.000193 ;     0.071648 ;     0.070556 ;    1.015 ; OK
+  8     ;     0.000196 ;     0.073225 ;     0.073122 ;    1.001 ; OK
+  9     ;     0.000206 ;     0.073909 ;     0.073722 ;    1.003 ; OK
+  10    ;     0.000208 ;     0.073716 ;     0.073923 ;    0.997 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000189 ;     0.072523 ;     0.072522 ;    1.000 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000189 ; s   ;   0.3% ; of T(1 thr) |   0.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.072523 ; s   ; 55.16 ; MEPS
+Avg time  (1 threads)    : 0.072522 ; s   ; 55.16 ; MEPS
+Avg histogram speedup     : 1.000x
+
+  Parallel efficiency:
+    with nthreads   ( 1) : 100.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 2  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000192 ;     0.071817 ;     0.039557 ;    1.816 ; OK
+  2     ;     0.000181 ;     0.072932 ;     0.039346 ;    1.854 ; OK
+  3     ;     0.000183 ;     0.073409 ;     0.042455 ;    1.729 ; OK
+  4     ;     0.000192 ;     0.071842 ;     0.039493 ;    1.819 ; OK
+  5     ;     0.000176 ;     0.073751 ;     0.041615 ;    1.772 ; OK
+  6     ;     0.000202 ;     0.071370 ;     0.038853 ;    1.837 ; OK
+  7     ;     0.000180 ;     0.070392 ;     0.039442 ;    1.785 ; OK
+  8     ;     0.000177 ;     0.072498 ;     0.040485 ;    1.791 ; OK
+  9     ;     0.000182 ;     0.071726 ;     0.040739 ;    1.761 ; OK
+  10    ;     0.000199 ;     0.072864 ;     0.039724 ;    1.834 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000187 ;     0.072260 ;     0.040171 ;    1.799 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000187 ; s   ;   0.3% ; of T(1 thr) |   0.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.072260 ; s   ; 55.36 ; MEPS
+Avg time  (2 threads)    : 0.040171 ; s   ; 99.57 ; MEPS
+Avg histogram speedup     : 1.799x
+
+  Parallel efficiency:
+    with nthreads   ( 2) :  89.9%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 3  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000192 ;     0.072086 ;     0.025105 ;    2.871 ; OK
+  2     ;     0.000198 ;     0.071686 ;     0.025400 ;    2.822 ; OK
+  3     ;     0.000188 ;     0.073873 ;     0.025140 ;    2.938 ; OK
+  4     ;     0.000174 ;     0.071517 ;     0.025167 ;    2.842 ; OK
+  5     ;     0.000177 ;     0.072491 ;     0.025052 ;    2.894 ; OK
+  6     ;     0.000180 ;     0.072202 ;     0.024766 ;    2.915 ; OK
+  7     ;     0.000193 ;     0.071153 ;     0.024128 ;    2.949 ; OK
+  8     ;     0.000179 ;     0.073027 ;     0.025166 ;    2.902 ; OK
+  9     ;     0.000205 ;     0.074058 ;     0.026061 ;    2.842 ; OK
+  10    ;     0.000178 ;     0.071345 ;     0.025247 ;    2.826 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000187 ;     0.072344 ;     0.025123 ;    2.880 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000187 ; s   ;   0.3% ; of T(1 thr) |   0.7% ; of T(N thr)
+Avg time  (1 thread )     : 0.072344 ; s   ; 55.29 ; MEPS
+Avg time  (3 threads)    : 0.025123 ; s   ; 159.22 ; MEPS
+Avg histogram speedup     : 2.880x
+
+  Parallel efficiency:
+    with nthreads   ( 3) :  96.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 4  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000203 ;     0.071933 ;     0.020869 ;    3.447 ; OK
+  2     ;     0.000176 ;     0.073095 ;     0.020414 ;    3.581 ; OK
+  3     ;     0.000239 ;     0.074648 ;     0.022909 ;    3.258 ; OK
+  4     ;     0.000176 ;     0.073016 ;     0.021564 ;    3.386 ; OK
+  5     ;     0.000200 ;     0.073805 ;     0.022229 ;    3.320 ; OK
+  6     ;     0.000209 ;     0.070907 ;     0.021058 ;    3.367 ; OK
+  7     ;     0.000178 ;     0.070169 ;     0.022013 ;    3.188 ; OK
+  8     ;     0.000179 ;     0.072781 ;     0.022850 ;    3.185 ; OK
+  9     ;     0.000177 ;     0.074142 ;     0.022806 ;    3.251 ; OK
+  10    ;     0.000179 ;     0.071849 ;     0.022097 ;    3.251 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000192 ;     0.072635 ;     0.021881 ;    3.320 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000192 ; s   ;   0.3% ; of T(1 thr) |   0.9% ; of T(N thr)
+Avg time  (1 thread )     : 0.072635 ; s   ; 55.07 ; MEPS
+Avg time  (4 threads)    : 0.021881 ; s   ; 182.81 ; MEPS
+Avg histogram speedup     : 3.320x
+
+  Parallel efficiency:
+    with nthreads   ( 4) :  83.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 5  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000182 ;     0.071171 ;     0.017322 ;    4.109 ; OK
+  2     ;     0.000199 ;     0.072189 ;     0.016226 ;    4.449 ; OK
+  3     ;     0.000199 ;     0.072334 ;     0.015411 ;    4.694 ; OK
+  4     ;     0.000181 ;     0.070955 ;     0.015181 ;    4.674 ; OK
+  5     ;     0.000176 ;     0.071985 ;     0.015640 ;    4.603 ; OK
+  6     ;     0.000194 ;     0.070909 ;     0.017971 ;    3.946 ; OK
+  7     ;     0.000181 ;     0.071126 ;     0.017915 ;    3.970 ; OK
+  8     ;     0.000182 ;     0.073172 ;     0.017980 ;    4.070 ; OK
+  9     ;     0.000178 ;     0.071723 ;     0.018072 ;    3.969 ; OK
+  10    ;     0.000179 ;     0.073311 ;     0.018429 ;    3.978 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000185 ;     0.071887 ;     0.017015 ;    4.225 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000185 ; s   ;   0.3% ; of T(1 thr) |   1.1% ; of T(N thr)
+Avg time  (1 thread )     : 0.071887 ; s   ; 55.64 ; MEPS
+Avg time  (5 threads)    : 0.017015 ; s   ; 235.09 ; MEPS
+Avg histogram speedup     : 4.225x
+
+  Parallel efficiency:
+    with nthreads   ( 5) :  84.5%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 6  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000188 ;     0.071242 ;     0.015369 ;    4.636 ; OK
+  2     ;     0.000216 ;     0.072951 ;     0.014634 ;    4.985 ; OK
+  3     ;     0.000206 ;     0.073317 ;     0.016680 ;    4.395 ; OK
+  4     ;     0.000206 ;     0.071277 ;     0.015792 ;    4.514 ; OK
+  5     ;     0.000173 ;     0.072074 ;     0.016417 ;    4.390 ; OK
+  6     ;     0.000178 ;     0.070702 ;     0.015294 ;    4.623 ; OK
+  7     ;     0.000181 ;     0.069929 ;     0.015291 ;    4.573 ; OK
+  8     ;     0.000178 ;     0.072847 ;     0.014148 ;    5.149 ; OK
+  9     ;     0.000177 ;     0.073193 ;     0.014890 ;    4.916 ; OK
+  10    ;     0.000180 ;     0.072248 ;     0.015550 ;    4.646 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000188 ;     0.071978 ;     0.015406 ;    4.672 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000188 ; s   ;   0.3% ; of T(1 thr) |   1.2% ; of T(N thr)
+Avg time  (1 thread )     : 0.071978 ; s   ; 55.57 ; MEPS
+Avg time  (6 threads)    : 0.015406 ; s   ; 259.63 ; MEPS
+Avg histogram speedup     : 4.672x
+
+  Parallel efficiency:
+    with nthreads   ( 6) :  77.9%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 7  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000188 ;     0.072008 ;     0.013391 ;    5.377 ; OK
+  2     ;     0.000197 ;     0.072458 ;     0.012542 ;    5.777 ; OK
+  3     ;     0.000178 ;     0.073561 ;     0.013444 ;    5.472 ; OK
+  4     ;     0.000176 ;     0.071703 ;     0.012759 ;    5.620 ; OK
+  5     ;     0.000188 ;     0.072398 ;     0.013149 ;    5.506 ; OK
+  6     ;     0.000200 ;     0.071364 ;     0.013183 ;    5.413 ; OK
+  7     ;     0.000177 ;     0.069917 ;     0.012497 ;    5.595 ; OK
+  8     ;     0.000177 ;     0.074518 ;     0.013140 ;    5.671 ; OK
+  9     ;     0.000179 ;     0.073759 ;     0.013798 ;    5.346 ; OK
+  10    ;     0.000287 ;     0.072792 ;     0.013546 ;    5.374 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000195 ;     0.072448 ;     0.013145 ;    5.511 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000195 ; s   ;   0.3% ; of T(1 thr) |   1.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.072448 ; s   ; 55.21 ; MEPS
+Avg time  (7 threads)    : 0.013145 ; s   ; 304.30 ; MEPS
+Avg histogram speedup     : 5.511x
+
+  Parallel efficiency:
+    with nthreads   ( 7) :  78.7%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 4000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 8  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        125000
+     2  ;                       1  ;                       2  ;        125000
+     3  ;                       2  ;                       3  ;        125000
+     4  ;                       3  ;                       4  ;        125000
+     5  ;                       4  ;                       5  ;        125000
+     6  ;                       5  ;                       7  ;        250000
+     7  ;                       7  ;                       8  ;        125000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000188 ;     0.071360 ;     0.012669 ;    5.633 ; OK
+  2     ;     0.000194 ;     0.073236 ;     0.013470 ;    5.437 ; OK
+  3     ;     0.000208 ;     0.075088 ;     0.012680 ;    5.922 ; OK
+  4     ;     0.000178 ;     0.070817 ;     0.012321 ;    5.748 ; OK
+  5     ;     0.000184 ;     0.072039 ;     0.012774 ;    5.639 ; OK
+  6     ;     0.000172 ;     0.071794 ;     0.012409 ;    5.786 ; OK
+  7     ;     0.000180 ;     0.071190 ;     0.013747 ;    5.178 ; OK
+  8     ;     0.000180 ;     0.073501 ;     0.012240 ;    6.005 ; OK
+  9     ;     0.000299 ;     0.073821 ;     0.012878 ;    5.732 ; OK
+  10    ;     0.000205 ;     0.071376 ;     0.012604 ;    5.663 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000199 ;     0.072422 ;     0.012779 ;    5.667 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000199 ; s   ;   0.3% ; of T(1 thr) |   1.6% ; of T(N thr)
+Avg time  (1 thread )     : 0.072422 ; s   ; 55.23 ; MEPS
+Avg time  (8 threads)    : 0.012779 ; s   ; 313.01 ; MEPS
+Avg histogram speedup     : 5.667x
+
+  Parallel efficiency:
+    with nthreads   ( 8) :  70.8%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 1  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000244 ;     0.085648 ;     0.085458 ;    1.002 ; OK
+  2     ;     0.000193 ;     0.084463 ;     0.084066 ;    1.005 ; OK
+  3     ;     0.000191 ;     0.071727 ;     0.071346 ;    1.005 ; OK
+  4     ;     0.000195 ;     0.084935 ;     0.086090 ;    0.987 ; OK
+  5     ;     0.000188 ;     0.077465 ;     0.075473 ;    1.026 ; OK
+  6     ;     0.000392 ;     0.077254 ;     0.077287 ;    1.000 ; OK
+  7     ;     0.000213 ;     0.083878 ;     0.082794 ;    1.013 ; OK
+  8     ;     0.000199 ;     0.070853 ;     0.070586 ;    1.004 ; OK
+  9     ;     0.000200 ;     0.084147 ;     0.083568 ;    1.007 ; OK
+  10    ;     0.000210 ;     0.077397 ;     0.077921 ;    0.993 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000222 ;     0.079777 ;     0.079459 ;    1.004 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000222 ; s   ;   0.3% ; of T(1 thr) |   0.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.079777 ; s   ; 100.28 ; MEPS
+Avg time  (1 threads)    : 0.079459 ; s   ; 100.68 ; MEPS
+Avg histogram speedup     : 1.004x
+
+  Parallel efficiency:
+    with nthreads   ( 1) : 100.4%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 2  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000197 ;     0.082827 ;     0.065629 ;    1.262 ; OK
+  2     ;     0.000190 ;     0.082819 ;     0.043030 ;    1.925 ; OK
+  3     ;     0.000211 ;     0.071238 ;     0.037776 ;    1.886 ; OK
+  4     ;     0.000197 ;     0.085304 ;     0.065761 ;    1.297 ; OK
+  5     ;     0.000188 ;     0.075198 ;     0.061443 ;    1.224 ; OK
+  6     ;     0.000211 ;     0.078696 ;     0.060647 ;    1.298 ; OK
+  7     ;     0.000214 ;     0.085060 ;     0.065169 ;    1.305 ; OK
+  8     ;     0.000205 ;     0.072075 ;     0.056763 ;    1.270 ; OK
+  9     ;     0.000211 ;     0.084858 ;     0.042431 ;    2.000 ; OK
+  10    ;     0.000223 ;     0.077963 ;     0.039675 ;    1.965 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000205 ;     0.079604 ;     0.053832 ;    1.479 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000205 ; s   ;   0.3% ; of T(1 thr) |   0.4% ; of T(N thr)
+Avg time  (1 thread )     : 0.079604 ; s   ; 100.50 ; MEPS
+Avg time  (2 threads)    : 0.053832 ; s   ; 148.61 ; MEPS
+Avg histogram speedup     : 1.479x
+
+  Parallel efficiency:
+    with nthreads   ( 2) :  73.9%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 3  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000212 ;     0.084587 ;     0.051837 ;    1.632 ; OK
+  2     ;     0.000213 ;     0.085070 ;     0.051638 ;    1.647 ; OK
+  3     ;     0.000214 ;     0.071327 ;     0.044018 ;    1.620 ; OK
+  4     ;     0.000194 ;     0.085162 ;     0.052775 ;    1.614 ; OK
+  5     ;     0.000384 ;     0.077835 ;     0.042127 ;    1.848 ; OK
+  6     ;     0.000192 ;     0.079002 ;     0.049227 ;    1.605 ; OK
+  7     ;     0.000210 ;     0.083833 ;     0.050255 ;    1.668 ; OK
+  8     ;     0.000193 ;     0.070958 ;     0.050395 ;    1.408 ; OK
+  9     ;     0.000192 ;     0.084348 ;     0.051549 ;    1.636 ; OK
+  10    ;     0.000190 ;     0.078387 ;     0.051382 ;    1.526 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000219 ;     0.080051 ;     0.049520 ;    1.617 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000219 ; s   ;   0.3% ; of T(1 thr) |   0.4% ; of T(N thr)
+Avg time  (1 thread )     : 0.080051 ; s   ; 99.94 ; MEPS
+Avg time  (3 threads)    : 0.049520 ; s   ; 161.55 ; MEPS
+Avg histogram speedup     : 1.617x
+
+  Parallel efficiency:
+    with nthreads   ( 3) :  53.9%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 4  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000236 ;     0.085982 ;     0.046084 ;    1.866 ; OK
+  2     ;     0.000194 ;     0.088005 ;     0.043290 ;    2.033 ; OK
+  3     ;     0.000192 ;     0.070953 ;     0.044397 ;    1.598 ; OK
+  4     ;     0.000189 ;     0.085085 ;     0.043576 ;    1.953 ; OK
+  5     ;     0.000189 ;     0.077202 ;     0.041569 ;    1.857 ; OK
+  6     ;     0.000194 ;     0.079394 ;     0.042025 ;    1.889 ; OK
+  7     ;     0.000196 ;     0.085593 ;     0.043723 ;    1.958 ; OK
+  8     ;     0.000203 ;     0.071357 ;     0.037010 ;    1.928 ; OK
+  9     ;     0.000191 ;     0.084767 ;     0.042800 ;    1.981 ; OK
+  10    ;     0.000189 ;     0.079719 ;     0.036389 ;    2.191 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000197 ;     0.080806 ;     0.042086 ;    1.920 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000197 ; s   ;   0.2% ; of T(1 thr) |   0.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.080806 ; s   ; 99.00 ; MEPS
+Avg time  (4 threads)    : 0.042086 ; s   ; 190.09 ; MEPS
+Avg histogram speedup     : 1.920x
+
+  Parallel efficiency:
+    with nthreads   ( 4) :  48.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 5  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000224 ;     0.086418 ;     0.032315 ;    2.674 ; OK
+  2     ;     0.000187 ;     0.085405 ;     0.032460 ;    2.631 ; OK
+  3     ;     0.000223 ;     0.071167 ;     0.026071 ;    2.730 ; OK
+  4     ;     0.000195 ;     0.084419 ;     0.031504 ;    2.680 ; OK
+  5     ;     0.000225 ;     0.075763 ;     0.026321 ;    2.878 ; OK
+  6     ;     0.000207 ;     0.079212 ;     0.029552 ;    2.680 ; OK
+  7     ;     0.000195 ;     0.084176 ;     0.032280 ;    2.608 ; OK
+  8     ;     0.000191 ;     0.071401 ;     0.031385 ;    2.275 ; OK
+  9     ;     0.000190 ;     0.085325 ;     0.031206 ;    2.734 ; OK
+  10    ;     0.000219 ;     0.079576 ;     0.030318 ;    2.625 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000206 ;     0.080286 ;     0.030341 ;    2.646 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000206 ; s   ;   0.3% ; of T(1 thr) |   0.7% ; of T(N thr)
+Avg time  (1 thread )     : 0.080286 ; s   ; 99.64 ; MEPS
+Avg time  (5 threads)    : 0.030341 ; s   ; 263.67 ; MEPS
+Avg histogram speedup     : 2.646x
+
+  Parallel efficiency:
+    with nthreads   ( 5) :  52.9%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 6  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000260 ;     0.085862 ;     0.035770 ;    2.400 ; OK
+  2     ;     0.000191 ;     0.086013 ;     0.029721 ;    2.894 ; OK
+  3     ;     0.000193 ;     0.072613 ;     0.031546 ;    2.302 ; OK
+  4     ;     0.000197 ;     0.085397 ;     0.030430 ;    2.806 ; OK
+  5     ;     0.000211 ;     0.076071 ;     0.028469 ;    2.672 ; OK
+  6     ;     0.000306 ;     0.080318 ;     0.029167 ;    2.754 ; OK
+  7     ;     0.000194 ;     0.085581 ;     0.030480 ;    2.808 ; OK
+  8     ;     0.000190 ;     0.073444 ;     0.028619 ;    2.566 ; OK
+  9     ;     0.000208 ;     0.086324 ;     0.034556 ;    2.498 ; OK
+  10    ;     0.000213 ;     0.078460 ;     0.026351 ;    2.978 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000216 ;     0.081008 ;     0.030511 ;    2.655 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000216 ; s   ;   0.3% ; of T(1 thr) |   0.7% ; of T(N thr)
+Avg time  (1 thread )     : 0.081008 ; s   ; 98.76 ; MEPS
+Avg time  (6 threads)    : 0.030511 ; s   ; 262.20 ; MEPS
+Avg histogram speedup     : 2.655x
+
+  Parallel efficiency:
+    with nthreads   ( 6) :  44.3%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 7  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000202 ;     0.086314 ;     0.030552 ;    2.825 ; OK
+  2     ;     0.000195 ;     0.086539 ;     0.028171 ;    3.072 ; OK
+  3     ;     0.000198 ;     0.071113 ;     0.022575 ;    3.150 ; OK
+  4     ;     0.000212 ;     0.085281 ;     0.028651 ;    2.977 ; OK
+  5     ;     0.000196 ;     0.075216 ;     0.022915 ;    3.282 ; OK
+  6     ;     0.000201 ;     0.082845 ;     0.027648 ;    2.996 ; OK
+  7     ;     0.000194 ;     0.086064 ;     0.027640 ;    3.114 ; OK
+  8     ;     0.000194 ;     0.071130 ;     0.030124 ;    2.361 ; OK
+  9     ;     0.000218 ;     0.085150 ;     0.028331 ;    3.006 ; OK
+  10    ;     0.000190 ;     0.079922 ;     0.027784 ;    2.877 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000200 ;     0.080958 ;     0.027439 ;    2.950 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000200 ; s   ;   0.2% ; of T(1 thr) |   0.7% ; of T(N thr)
+Avg time  (1 thread )     : 0.080958 ; s   ; 98.82 ; MEPS
+Avg time  (7 threads)    : 0.027439 ; s   ; 291.55 ; MEPS
+Avg histogram speedup     : 2.950x
+
+  Parallel efficiency:
+    with nthreads   ( 7) :  42.1%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 8  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       1  ;       1000000
+     1  ;                       1  ;                       2  ;       1000000
+     2  ;                       2  ;                       3  ;       1000000
+     3  ;                       3  ;                       4  ;       1000000
+     4  ;                       4  ;                       5  ;       1000000
+     5  ;                       5  ;                       6  ;       1000000
+     6  ;                       6  ;                       7  ;       1000000
+     7  ;                       7  ;     9223372036854775807  ;       1000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000299 ;     0.086108 ;     0.029851 ;    2.885 ; OK
+  2     ;     0.000187 ;     0.085686 ;     0.025956 ;    3.301 ; OK
+  3     ;     0.000214 ;     0.073134 ;     0.027402 ;    2.669 ; OK
+  4     ;     0.000202 ;     0.084975 ;     0.025829 ;    3.290 ; OK
+  5     ;     0.000203 ;     0.076032 ;     0.025421 ;    2.991 ; OK
+  6     ;     0.000193 ;     0.079891 ;     0.024400 ;    3.274 ; OK
+  7     ;     0.000217 ;     0.085544 ;     0.024524 ;    3.488 ; OK
+  8     ;     0.000192 ;     0.072340 ;     0.020435 ;    3.540 ; OK
+  9     ;     0.000187 ;     0.085452 ;     0.024405 ;    3.501 ; OK
+  10    ;     0.000211 ;     0.080965 ;     0.020530 ;    3.944 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000210 ;     0.081013 ;     0.024875 ;    3.257 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000210 ; s   ;   0.3% ; of T(1 thr) |   0.8% ; of T(N thr)
+Avg time  (1 thread )     : 0.081013 ; s   ; 98.75 ; MEPS
+Avg time  (8 threads)    : 0.024875 ; s   ; 321.61 ; MEPS
+Avg histogram speedup     : 3.257x
+
+  Parallel efficiency:
+    with nthreads   ( 8) :  40.7%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 1  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000227 ;     0.142681 ;     0.142121 ;    1.004 ; OK
+  2     ;     0.000221 ;     0.145789 ;     0.145416 ;    1.003 ; OK
+  3     ;     0.000201 ;     0.142720 ;     0.142485 ;    1.002 ; OK
+  4     ;     0.000195 ;     0.146291 ;     0.146081 ;    1.001 ; OK
+  5     ;     0.000201 ;     0.144527 ;     0.146291 ;    0.988 ; OK
+  6     ;     0.000196 ;     0.146006 ;     0.145741 ;    1.002 ; OK
+  7     ;     0.000198 ;     0.146586 ;     0.144994 ;    1.011 ; OK
+  8     ;     0.000239 ;     0.139751 ;     0.139691 ;    1.000 ; OK
+  9     ;     0.000198 ;     0.146925 ;     0.146541 ;    1.003 ; OK
+  10    ;     0.000212 ;     0.150008 ;     0.150378 ;    0.998 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000209 ;     0.145128 ;     0.144974 ;    1.001 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000209 ; s   ;   0.1% ; of T(1 thr) |   0.1% ; of T(N thr)
+Avg time  (1 thread )     : 0.145128 ; s   ; 55.12 ; MEPS
+Avg time  (1 threads)    : 0.144974 ; s   ; 55.18 ; MEPS
+Avg histogram speedup     : 1.001x
+
+  Parallel efficiency:
+    with nthreads   ( 1) : 100.1%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 2  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000212 ;     0.143981 ;     0.077497 ;    1.858 ; OK
+  2     ;     0.000200 ;     0.146075 ;     0.080928 ;    1.805 ; OK
+  3     ;     0.000206 ;     0.141751 ;     0.079462 ;    1.784 ; OK
+  4     ;     0.000236 ;     0.146229 ;     0.081734 ;    1.789 ; OK
+  5     ;     0.000219 ;     0.144919 ;     0.081161 ;    1.786 ; OK
+  6     ;     0.000200 ;     0.146557 ;     0.080852 ;    1.813 ; OK
+  7     ;     0.000200 ;     0.145560 ;     0.079945 ;    1.821 ; OK
+  8     ;     0.000214 ;     0.142745 ;     0.076399 ;    1.868 ; OK
+  9     ;     0.000218 ;     0.147897 ;     0.081930 ;    1.805 ; OK
+  10    ;     0.000196 ;     0.144723 ;     0.077394 ;    1.870 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000210 ;     0.145044 ;     0.079730 ;    1.819 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000210 ; s   ;   0.1% ; of T(1 thr) |   0.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.145044 ; s   ; 55.16 ; MEPS
+Avg time  (2 threads)    : 0.079730 ; s   ; 100.34 ; MEPS
+Avg histogram speedup     : 1.819x
+
+  Parallel efficiency:
+    with nthreads   ( 2) :  91.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 3  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000201 ;     0.144151 ;     0.054844 ;    2.628 ; OK
+  2     ;     0.000199 ;     0.147328 ;     0.057303 ;    2.571 ; OK
+  3     ;     0.000232 ;     0.140918 ;     0.053759 ;    2.621 ; OK
+  4     ;     0.000223 ;     0.147077 ;     0.058615 ;    2.509 ; OK
+  5     ;     0.000202 ;     0.146487 ;     0.058429 ;    2.507 ; OK
+  6     ;     0.000201 ;     0.148065 ;     0.058104 ;    2.548 ; OK
+  7     ;     0.000210 ;     0.149150 ;     0.057841 ;    2.579 ; OK
+  8     ;     0.000198 ;     0.141199 ;     0.057823 ;    2.442 ; OK
+  9     ;     0.000200 ;     0.147821 ;     0.058277 ;    2.537 ; OK
+  10    ;     0.000196 ;     0.145657 ;     0.056739 ;    2.567 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000206 ;     0.145785 ;     0.057173 ;    2.550 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000206 ; s   ;   0.1% ; of T(1 thr) |   0.4% ; of T(N thr)
+Avg time  (1 thread )     : 0.145785 ; s   ; 54.88 ; MEPS
+Avg time  (3 threads)    : 0.057173 ; s   ; 139.93 ; MEPS
+Avg histogram speedup     : 2.550x
+
+  Parallel efficiency:
+    with nthreads   ( 3) :  85.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 4  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000207 ;     0.142611 ;     0.041997 ;    3.396 ; OK
+  2     ;     0.000204 ;     0.147216 ;     0.045081 ;    3.266 ; OK
+  3     ;     0.000239 ;     0.140920 ;     0.044135 ;    3.193 ; OK
+  4     ;     0.000203 ;     0.146296 ;     0.044745 ;    3.270 ; OK
+  5     ;     0.000201 ;     0.145597 ;     0.044061 ;    3.304 ; OK
+  6     ;     0.000227 ;     0.145306 ;     0.044557 ;    3.261 ; OK
+  7     ;     0.000197 ;     0.144526 ;     0.042551 ;    3.397 ; OK
+  8     ;     0.000227 ;     0.139754 ;     0.041811 ;    3.343 ; OK
+  9     ;     0.000201 ;     0.147766 ;     0.044428 ;    3.326 ; OK
+  10    ;     0.000197 ;     0.145166 ;     0.042080 ;    3.450 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000210 ;     0.144516 ;     0.043545 ;    3.319 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000210 ; s   ;   0.1% ; of T(1 thr) |   0.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.144516 ; s   ; 55.36 ; MEPS
+Avg time  (4 threads)    : 0.043545 ; s   ; 183.72 ; MEPS
+Avg histogram speedup     : 3.319x
+
+  Parallel efficiency:
+    with nthreads   ( 4) :  83.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 5  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000219 ;     0.144577 ;     0.033005 ;    4.381 ; OK
+  2     ;     0.000204 ;     0.144696 ;     0.030581 ;    4.732 ; OK
+  3     ;     0.000196 ;     0.141923 ;     0.029760 ;    4.769 ; OK
+  4     ;     0.000225 ;     0.145041 ;     0.030334 ;    4.781 ; OK
+  5     ;     0.000201 ;     0.144856 ;     0.034439 ;    4.206 ; OK
+  6     ;     0.000214 ;     0.145771 ;     0.034274 ;    4.253 ; OK
+  7     ;     0.000198 ;     0.145506 ;     0.033370 ;    4.360 ; OK
+  8     ;     0.000204 ;     0.142191 ;     0.031135 ;    4.567 ; OK
+  9     ;     0.000203 ;     0.145378 ;     0.032797 ;    4.433 ; OK
+  10    ;     0.000196 ;     0.143337 ;     0.031338 ;    4.574 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000206 ;     0.144328 ;     0.032103 ;    4.496 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000206 ; s   ;   0.1% ; of T(1 thr) |   0.6% ; of T(N thr)
+Avg time  (1 thread )     : 0.144328 ; s   ; 55.43 ; MEPS
+Avg time  (5 threads)    : 0.032103 ; s   ; 249.20 ; MEPS
+Avg histogram speedup     : 4.496x
+
+  Parallel efficiency:
+    with nthreads   ( 5) :  89.9%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 6  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000201 ;     0.143339 ;     0.028604 ;    5.011 ; OK
+  2     ;     0.000215 ;     0.147675 ;     0.031329 ;    4.714 ; OK
+  3     ;     0.000194 ;     0.140929 ;     0.031604 ;    4.459 ; OK
+  4     ;     0.000227 ;     0.147112 ;     0.032839 ;    4.480 ; OK
+  5     ;     0.000199 ;     0.146628 ;     0.030899 ;    4.745 ; OK
+  6     ;     0.000198 ;     0.146531 ;     0.031213 ;    4.695 ; OK
+  7     ;     0.000205 ;     0.144152 ;     0.030291 ;    4.759 ; OK
+  8     ;     0.000197 ;     0.142531 ;     0.025827 ;    5.519 ; OK
+  9     ;     0.000199 ;     0.147543 ;     0.025707 ;    5.739 ; OK
+  10    ;     0.000196 ;     0.145765 ;     0.026727 ;    5.454 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000203 ;     0.145220 ;     0.029504 ;    4.922 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000203 ; s   ;   0.1% ; of T(1 thr) |   0.7% ; of T(N thr)
+Avg time  (1 thread )     : 0.145220 ; s   ; 55.09 ; MEPS
+Avg time  (6 threads)    : 0.029504 ; s   ; 271.15 ; MEPS
+Avg histogram speedup     : 4.922x
+
+  Parallel efficiency:
+    with nthreads   ( 6) :  82.0%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 7  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000204 ;     0.143596 ;     0.025476 ;    5.637 ; OK
+  2     ;     0.000212 ;     0.146364 ;     0.025233 ;    5.800 ; OK
+  3     ;     0.000202 ;     0.141402 ;     0.024172 ;    5.850 ; OK
+  4     ;     0.000196 ;     0.146040 ;     0.025270 ;    5.779 ; OK
+  5     ;     0.000203 ;     0.144934 ;     0.025778 ;    5.622 ; OK
+  6     ;     0.000197 ;     0.146735 ;     0.025223 ;    5.818 ; OK
+  7     ;     0.000200 ;     0.141693 ;     0.026113 ;    5.426 ; OK
+  8     ;     0.000200 ;     0.140755 ;     0.027740 ;    5.074 ; OK
+  9     ;     0.000200 ;     0.146481 ;     0.026741 ;    5.478 ; OK
+  10    ;     0.000201 ;     0.144167 ;     0.026772 ;    5.385 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000201 ;     0.144217 ;     0.025852 ;    5.579 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000201 ; s   ;   0.1% ; of T(1 thr) |   0.8% ; of T(N thr)
+Avg time  (1 thread )     : 0.144217 ; s   ; 55.47 ; MEPS
+Avg time  (7 threads)    : 0.025852 ; s   ; 309.46 ; MEPS
+Avg histogram speedup     : 5.579x
+
+  Parallel efficiency:
+    with nthreads   ( 7) :  79.7%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 8000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 8  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        250000
+     2  ;                       1  ;                       2  ;        250000
+     3  ;                       2  ;                       3  ;        250000
+     4  ;                       3  ;                       4  ;        250000
+     5  ;                       4  ;                       5  ;        250000
+     6  ;                       5  ;                       6  ;        250000
+     7  ;                       6  ;                       7  ;        250000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000207 ;     0.145142 ;     0.023460 ;    6.187 ; OK
+  2     ;     0.000219 ;     0.146541 ;     0.024771 ;    5.916 ; OK
+  3     ;     0.000201 ;     0.141968 ;     0.024190 ;    5.869 ; OK
+  4     ;     0.000198 ;     0.146627 ;     0.024310 ;    6.032 ; OK
+  5     ;     0.000201 ;     0.145507 ;     0.025058 ;    5.807 ; OK
+  6     ;     0.000205 ;     0.146467 ;     0.025093 ;    5.837 ; OK
+  7     ;     0.000227 ;     0.146447 ;     0.024625 ;    5.947 ; OK
+  8     ;     0.000201 ;     0.141267 ;     0.024197 ;    5.838 ; OK
+  9     ;     0.000194 ;     0.146547 ;     0.025314 ;    5.789 ; OK
+  10    ;     0.000220 ;     0.144159 ;     0.025009 ;    5.764 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000207 ;     0.145067 ;     0.024603 ;    5.896 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000207 ; s   ;   0.1% ; of T(1 thr) |   0.8% ; of T(N thr)
+Avg time  (1 thread )     : 0.145067 ; s   ; 55.15 ; MEPS
+Avg time  (8 threads)    : 0.024603 ; s   ; 325.17 ; MEPS
+Avg histogram speedup     : 5.896x
+
+  Parallel efficiency:
+    with nthreads   ( 8) :  73.7%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 1  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000281 ;     0.147941 ;     0.146555 ;    1.009 ; OK
+  2     ;     0.000262 ;     0.169187 ;     0.169287 ;    0.999 ; OK
+  3     ;     0.000282 ;     0.160290 ;     0.159175 ;    1.007 ; OK
+  4     ;     0.000281 ;     0.170430 ;     0.170021 ;    1.002 ; OK
+  5     ;     0.000262 ;     0.171023 ;     0.172983 ;    0.989 ; OK
+  6     ;     0.000256 ;     0.168314 ;     0.173504 ;    0.970 ; OK
+  7     ;     0.000260 ;     0.170250 ;     0.169633 ;    1.004 ; OK
+  8     ;     0.000282 ;     0.146046 ;     0.141780 ;    1.030 ; OK
+  9     ;     0.000263 ;     0.154397 ;     0.153962 ;    1.003 ; OK
+  10    ;     0.000284 ;     0.167282 ;     0.166955 ;    1.002 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000271 ;     0.162516 ;     0.162386 ;    1.001 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000271 ; s   ;   0.2% ; of T(1 thr) |   0.2% ; of T(N thr)
+Avg time  (1 thread )     : 0.162516 ; s   ; 98.45 ; MEPS
+Avg time  (1 threads)    : 0.162386 ; s   ; 98.53 ; MEPS
+Avg histogram speedup     : 1.001x
+
+  Parallel efficiency:
+    with nthreads   ( 1) : 100.1%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 2  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000292 ;     0.144320 ;     0.113642 ;    1.270 ; OK
+  2     ;     0.000270 ;     0.165682 ;     0.129310 ;    1.281 ; OK
+  3     ;     0.000264 ;     0.156570 ;     0.124304 ;    1.260 ; OK
+  4     ;     0.000266 ;     0.169116 ;     0.129430 ;    1.307 ; OK
+  5     ;     0.000256 ;     0.165765 ;     0.129710 ;    1.278 ; OK
+  6     ;     0.000260 ;     0.167554 ;     0.126745 ;    1.322 ; OK
+  7     ;     0.000257 ;     0.168030 ;     0.128311 ;    1.310 ; OK
+  8     ;     0.000282 ;     0.142722 ;     0.112325 ;    1.271 ; OK
+  9     ;     0.000263 ;     0.157113 ;     0.119604 ;    1.314 ; OK
+  10    ;     0.000260 ;     0.170076 ;     0.128418 ;    1.324 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000267 ;     0.160695 ;     0.124180 ;    1.294 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000267 ; s   ;   0.2% ; of T(1 thr) |   0.2% ; of T(N thr)
+Avg time  (1 thread )     : 0.160695 ; s   ; 99.57 ; MEPS
+Avg time  (2 threads)    : 0.124180 ; s   ; 128.85 ; MEPS
+Avg histogram speedup     : 1.294x
+
+  Parallel efficiency:
+    with nthreads   ( 2) :  64.7%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 3  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000268 ;     0.143171 ;     0.085998 ;    1.665 ; OK
+  2     ;     0.000263 ;     0.169745 ;     0.102850 ;    1.650 ; OK
+  3     ;     0.000271 ;     0.156579 ;     0.090255 ;    1.735 ; OK
+  4     ;     0.000284 ;     0.170615 ;     0.103485 ;    1.649 ; OK
+  5     ;     0.000258 ;     0.169842 ;     0.103806 ;    1.636 ; OK
+  6     ;     0.000263 ;     0.170504 ;     0.103958 ;    1.640 ; OK
+  7     ;     0.000278 ;     0.171190 ;     0.101528 ;    1.686 ; OK
+  8     ;     0.000264 ;     0.142445 ;     0.101084 ;    1.409 ; OK
+  9     ;     0.000259 ;     0.158446 ;     0.098158 ;    1.614 ; OK
+  10    ;     0.000259 ;     0.170550 ;     0.103986 ;    1.640 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000267 ;     0.162309 ;     0.099511 ;    1.631 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000267 ; s   ;   0.2% ; of T(1 thr) |   0.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.162309 ; s   ; 98.58 ; MEPS
+Avg time  (3 threads)    : 0.099511 ; s   ; 160.79 ; MEPS
+Avg histogram speedup     : 1.631x
+
+  Parallel efficiency:
+    with nthreads   ( 3) :  54.4%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 4  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000280 ;     0.144665 ;     0.071779 ;    2.015 ; OK
+  2     ;     0.000283 ;     0.170609 ;     0.086307 ;    1.977 ; OK
+  3     ;     0.000256 ;     0.155634 ;     0.087204 ;    1.785 ; OK
+  4     ;     0.000285 ;     0.170842 ;     0.086712 ;    1.970 ; OK
+  5     ;     0.000283 ;     0.172286 ;     0.081123 ;    2.124 ; OK
+  6     ;     0.000262 ;     0.172148 ;     0.086981 ;    1.979 ; OK
+  7     ;     0.000258 ;     0.170992 ;     0.088070 ;    1.942 ; OK
+  8     ;     0.000267 ;     0.144302 ;     0.072453 ;    1.992 ; OK
+  9     ;     0.000289 ;     0.160176 ;     0.082455 ;    1.943 ; OK
+  10    ;     0.000257 ;     0.171375 ;     0.085774 ;    1.998 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000272 ;     0.163303 ;     0.082886 ;    1.970 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000272 ; s   ;   0.2% ; of T(1 thr) |   0.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.163303 ; s   ; 97.98 ; MEPS
+Avg time  (4 threads)    : 0.082886 ; s   ; 193.04 ; MEPS
+Avg histogram speedup     : 1.970x
+
+  Parallel efficiency:
+    with nthreads   ( 4) :  49.3%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 5  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000276 ;     0.142213 ;     0.058478 ;    2.432 ; OK
+  2     ;     0.000261 ;     0.169688 ;     0.070692 ;    2.400 ; OK
+  3     ;     0.000260 ;     0.160693 ;     0.063555 ;    2.528 ; OK
+  4     ;     0.000260 ;     0.171173 ;     0.071650 ;    2.389 ; OK
+  5     ;     0.000258 ;     0.171025 ;     0.068959 ;    2.480 ; OK
+  6     ;     0.000272 ;     0.170115 ;     0.072274 ;    2.354 ; OK
+  7     ;     0.000260 ;     0.170178 ;     0.071273 ;    2.388 ; OK
+  8     ;     0.000260 ;     0.142720 ;     0.073592 ;    1.939 ; OK
+  9     ;     0.000261 ;     0.157994 ;     0.068778 ;    2.297 ; OK
+  10    ;     0.000282 ;     0.171416 ;     0.072033 ;    2.380 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000265 ;     0.162721 ;     0.069128 ;    2.354 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000265 ; s   ;   0.2% ; of T(1 thr) |   0.4% ; of T(N thr)
+Avg time  (1 thread )     : 0.162721 ; s   ; 98.33 ; MEPS
+Avg time  (5 threads)    : 0.069128 ; s   ; 231.45 ; MEPS
+Avg histogram speedup     : 2.354x
+
+  Parallel efficiency:
+    with nthreads   ( 5) :  47.1%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 6  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000275 ;     0.140643 ;     0.051721 ;    2.719 ; OK
+  2     ;     0.000260 ;     0.171284 ;     0.063362 ;    2.703 ; OK
+  3     ;     0.000256 ;     0.157089 ;     0.063873 ;    2.459 ; OK
+  4     ;     0.000282 ;     0.169645 ;     0.064132 ;    2.645 ; OK
+  5     ;     0.000295 ;     0.171990 ;     0.063557 ;    2.706 ; OK
+  6     ;     0.000285 ;     0.171781 ;     0.064124 ;    2.679 ; OK
+  7     ;     0.000267 ;     0.170122 ;     0.063102 ;    2.696 ; OK
+  8     ;     0.000265 ;     0.142877 ;     0.051686 ;    2.764 ; OK
+  9     ;     0.000275 ;     0.159753 ;     0.060829 ;    2.626 ; OK
+  10    ;     0.000283 ;     0.170231 ;     0.062182 ;    2.738 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000274 ;     0.162542 ;     0.060857 ;    2.671 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000274 ; s   ;   0.2% ; of T(1 thr) |   0.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.162542 ; s   ; 98.44 ; MEPS
+Avg time  (6 threads)    : 0.060857 ; s   ; 262.91 ; MEPS
+Avg histogram speedup     : 2.671x
+
+  Parallel efficiency:
+    with nthreads   ( 6) :  44.5%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 7  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000268 ;     0.141948 ;     0.043823 ;    3.239 ; OK
+  2     ;     0.000265 ;     0.170675 ;     0.051419 ;    3.319 ; OK
+  3     ;     0.000258 ;     0.159608 ;     0.042643 ;    3.743 ; OK
+  4     ;     0.000283 ;     0.171331 ;     0.052633 ;    3.255 ; OK
+  5     ;     0.000261 ;     0.171635 ;     0.050720 ;    3.384 ; OK
+  6     ;     0.000262 ;     0.169826 ;     0.056030 ;    3.031 ; OK
+  7     ;     0.000263 ;     0.170200 ;     0.055048 ;    3.092 ; OK
+  8     ;     0.000286 ;     0.143600 ;     0.054036 ;    2.658 ; OK
+  9     ;     0.000268 ;     0.156320 ;     0.051560 ;    3.032 ; OK
+  10    ;     0.000261 ;     0.170008 ;     0.052811 ;    3.219 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000268 ;     0.162515 ;     0.051072 ;    3.182 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000268 ; s   ;   0.2% ; of T(1 thr) |   0.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.162515 ; s   ; 98.45 ; MEPS
+Avg time  (7 threads)    : 0.051072 ; s   ; 313.28 ; MEPS
+Avg histogram speedup     : 3.182x
+
+  Parallel efficiency:
+    with nthreads   ( 7) :  45.5%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 8  |  Threads : 8  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;       2000000
+     2  ;                       1  ;                       2  ;       2000000
+     3  ;                       2  ;                       3  ;       2000000
+     4  ;                       3  ;                       4  ;       2000000
+     5  ;                       4  ;                       5  ;       2000000
+     6  ;                       5  ;                       7  ;       4000000
+     7  ;                       7  ;     9223372036854775807  ;       2000000
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000270 ;     0.140425 ;     0.037283 ;    3.766 ; OK
+  2     ;     0.000270 ;     0.168849 ;     0.048663 ;    3.470 ; OK
+  3     ;     0.000277 ;     0.154622 ;     0.044314 ;    3.489 ; OK
+  4     ;     0.000263 ;     0.170875 ;     0.045676 ;    3.741 ; OK
+  5     ;     0.000263 ;     0.170387 ;     0.045598 ;    3.737 ; OK
+  6     ;     0.000263 ;     0.169535 ;     0.045078 ;    3.761 ; OK
+  7     ;     0.000277 ;     0.166258 ;     0.048346 ;    3.439 ; OK
+  8     ;     0.000284 ;     0.143383 ;     0.039243 ;    3.654 ; OK
+  9     ;     0.000288 ;     0.156529 ;     0.044378 ;    3.527 ; OK
+  10    ;     0.000291 ;     0.170533 ;     0.045841 ;    3.720 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000274 ;     0.161139 ;     0.044442 ;    3.626 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000274 ; s   ;   0.2% ; of T(1 thr) |   0.6% ; of T(N thr)
+Avg time  (1 thread )     : 0.161139 ; s   ; 99.29 ; MEPS
+Avg time  (8 threads)    : 0.044442 ; s   ; 360.02 ; MEPS
+Avg histogram speedup     : 3.626x
+
+  Parallel efficiency:
+    with nthreads   ( 8) :  45.3%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 1  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000276 ;     0.289085 ;     0.291122 ;    0.993 ; OK
+  2     ;     0.000271 ;     0.308021 ;     0.297193 ;    1.036 ; OK
+  3     ;     0.000286 ;     0.290502 ;     0.291810 ;    0.996 ; OK
+  4     ;     0.000285 ;     0.293325 ;     0.291406 ;    1.007 ; OK
+  5     ;     0.000270 ;     0.291811 ;     0.290708 ;    1.004 ; OK
+  6     ;     0.000264 ;     0.292254 ;     0.294143 ;    0.994 ; OK
+  7     ;     0.000267 ;     0.290489 ;     0.290885 ;    0.999 ; OK
+  8     ;     0.000264 ;     0.294155 ;     0.293048 ;    1.004 ; OK
+  9     ;     0.000286 ;     0.293246 ;     0.291367 ;    1.006 ; OK
+  10    ;     0.000276 ;     0.291010 ;     0.289193 ;    1.006 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000274 ;     0.293390 ;     0.292087 ;    1.004 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000274 ; s   ;   0.1% ; of T(1 thr) |   0.1% ; of T(N thr)
+Avg time  (1 thread )     : 0.293390 ; s   ; 54.53 ; MEPS
+Avg time  (1 threads)    : 0.292087 ; s   ; 54.78 ; MEPS
+Avg histogram speedup     : 1.004x
+
+  Parallel efficiency:
+    with nthreads   ( 1) : 100.4%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 2  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000267 ;     0.280059 ;     0.154702 ;    1.810 ; OK
+  2     ;     0.000297 ;     0.291532 ;     0.162550 ;    1.793 ; OK
+  3     ;     0.000294 ;     0.291291 ;     0.162379 ;    1.794 ; OK
+  4     ;     0.000281 ;     0.292341 ;     0.163408 ;    1.789 ; OK
+  5     ;     0.000268 ;     0.293290 ;     0.161463 ;    1.816 ; OK
+  6     ;     0.000265 ;     0.291159 ;     0.164573 ;    1.769 ; OK
+  7     ;     0.000291 ;     0.288277 ;     0.158353 ;    1.820 ; OK
+  8     ;     0.000321 ;     0.289649 ;     0.159593 ;    1.815 ; OK
+  9     ;     0.000290 ;     0.293738 ;     0.164947 ;    1.781 ; OK
+  10    ;     0.000291 ;     0.300964 ;     0.157661 ;    1.909 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000286 ;     0.291230 ;     0.160963 ;    1.809 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000286 ; s   ;   0.1% ; of T(1 thr) |   0.2% ; of T(N thr)
+Avg time  (1 thread )     : 0.291230 ; s   ; 54.94 ; MEPS
+Avg time  (2 threads)    : 0.160963 ; s   ; 99.40 ; MEPS
+Avg histogram speedup     : 1.809x
+
+  Parallel efficiency:
+    with nthreads   ( 2) :  90.5%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 3  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000275 ;     0.284905 ;     0.104809 ;    2.718 ; OK
+  2     ;     0.000265 ;     0.293678 ;     0.112334 ;    2.614 ; OK
+  3     ;     0.000280 ;     0.289772 ;     0.111320 ;    2.603 ; OK
+  4     ;     0.000270 ;     0.294167 ;     0.111123 ;    2.647 ; OK
+  5     ;     0.000279 ;     0.285727 ;     0.105387 ;    2.711 ; OK
+  6     ;     0.000268 ;     0.293233 ;     0.111012 ;    2.641 ; OK
+  7     ;     0.000330 ;     0.291352 ;     0.105119 ;    2.772 ; OK
+  8     ;     0.000272 ;     0.290429 ;     0.109173 ;    2.660 ; OK
+  9     ;     0.000278 ;     0.294397 ;     0.121818 ;    2.417 ; OK
+  10    ;     0.000268 ;     0.288353 ;     0.111462 ;    2.587 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000278 ;     0.290601 ;     0.110356 ;    2.633 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000278 ; s   ;   0.1% ; of T(1 thr) |   0.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.290601 ; s   ; 55.06 ; MEPS
+Avg time  (3 threads)    : 0.110356 ; s   ; 144.99 ; MEPS
+Avg histogram speedup     : 2.633x
+
+  Parallel efficiency:
+    with nthreads   ( 3) :  87.8%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 4  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000276 ;     0.279754 ;     0.078104 ;    3.582 ; OK
+  2     ;     0.000262 ;     0.291311 ;     0.083369 ;    3.494 ; OK
+  3     ;     0.000308 ;     0.289868 ;     0.081665 ;    3.549 ; OK
+  4     ;     0.000262 ;     0.293512 ;     0.089447 ;    3.281 ; OK
+  5     ;     0.000293 ;     0.291885 ;     0.080538 ;    3.624 ; OK
+  6     ;     0.000303 ;     0.291927 ;     0.085796 ;    3.403 ; OK
+  7     ;     0.000274 ;     0.299602 ;     0.080729 ;    3.711 ; OK
+  8     ;     0.000298 ;     0.291086 ;     0.077506 ;    3.756 ; OK
+  9     ;     0.000294 ;     0.292723 ;     0.082146 ;    3.563 ; OK
+  10    ;     0.000272 ;     0.289042 ;     0.077433 ;    3.733 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000284 ;     0.291071 ;     0.081673 ;    3.564 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000284 ; s   ;   0.1% ; of T(1 thr) |   0.3% ; of T(N thr)
+Avg time  (1 thread )     : 0.291071 ; s   ; 54.97 ; MEPS
+Avg time  (4 threads)    : 0.081673 ; s   ; 195.90 ; MEPS
+Avg histogram speedup     : 3.564x
+
+  Parallel efficiency:
+    with nthreads   ( 4) :  89.1%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 5  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000287 ;     0.288726 ;     0.079113 ;    3.650 ; OK
+  2     ;     0.000270 ;     0.293531 ;     0.059501 ;    4.933 ; OK
+  3     ;     0.000277 ;     0.289928 ;     0.059263 ;    4.892 ; OK
+  4     ;     0.000268 ;     0.295520 ;     0.059168 ;    4.995 ; OK
+  5     ;     0.000289 ;     0.280799 ;     0.059196 ;    4.744 ; OK
+  6     ;     0.000308 ;     0.293326 ;     0.071873 ;    4.081 ; OK
+  7     ;     0.000277 ;     0.295769 ;     0.072234 ;    4.095 ; OK
+  8     ;     0.000313 ;     0.296175 ;     0.065274 ;    4.537 ; OK
+  9     ;     0.000286 ;     0.296977 ;     0.070270 ;    4.226 ; OK
+  10    ;     0.000269 ;     0.291807 ;     0.064823 ;    4.502 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000284 ;     0.292256 ;     0.066071 ;    4.423 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000284 ; s   ;   0.1% ; of T(1 thr) |   0.4% ; of T(N thr)
+Avg time  (1 thread )     : 0.292256 ; s   ; 54.75 ; MEPS
+Avg time  (5 threads)    : 0.066071 ; s   ; 242.16 ; MEPS
+Avg histogram speedup     : 4.423x
+
+  Parallel efficiency:
+    with nthreads   ( 5) :  88.5%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 6  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000297 ;     0.280163 ;     0.055523 ;    5.046 ; OK
+  2     ;     0.000275 ;     0.292220 ;     0.060768 ;    4.809 ; OK
+  3     ;     0.000266 ;     0.288653 ;     0.064200 ;    4.496 ; OK
+  4     ;     0.000275 ;     0.295214 ;     0.060937 ;    4.845 ; OK
+  5     ;     0.000304 ;     0.287074 ;     0.059046 ;    4.862 ; OK
+  6     ;     0.000279 ;     0.293294 ;     0.061069 ;    4.803 ; OK
+  7     ;     0.000291 ;     0.289887 ;     0.055140 ;    5.257 ; OK
+  8     ;     0.000275 ;     0.288302 ;     0.050660 ;    5.691 ; OK
+  9     ;     0.000271 ;     0.292880 ;     0.051335 ;    5.705 ; OK
+  10    ;     0.000273 ;     0.292166 ;     0.051323 ;    5.693 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000281 ;     0.289985 ;     0.057000 ;    5.087 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000281 ; s   ;   0.1% ; of T(1 thr) |   0.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.289985 ; s   ; 55.18 ; MEPS
+Avg time  (6 threads)    : 0.057000 ; s   ; 280.70 ; MEPS
+Avg histogram speedup     : 5.087x
+
+  Parallel efficiency:
+    with nthreads   ( 6) :  84.8%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 7  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000288 ;     0.283464 ;     0.050429 ;    5.621 ; OK
+  2     ;     0.000284 ;     0.292831 ;     0.051092 ;    5.731 ; OK
+  3     ;     0.000268 ;     0.290874 ;     0.048843 ;    5.955 ; OK
+  4     ;     0.000262 ;     0.290878 ;     0.049992 ;    5.819 ; OK
+  5     ;     0.000263 ;     0.293081 ;     0.049580 ;    5.911 ; OK
+  6     ;     0.000265 ;     0.291989 ;     0.049534 ;    5.895 ; OK
+  7     ;     0.000263 ;     0.291860 ;     0.049901 ;    5.849 ; OK
+  8     ;     0.000269 ;     0.289769 ;     0.051322 ;    5.646 ; OK
+  9     ;     0.000270 ;     0.294775 ;     0.050764 ;    5.807 ; OK
+  10    ;     0.000268 ;     0.288487 ;     0.050837 ;    5.675 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000270 ;     0.290801 ;     0.050229 ;    5.789 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000270 ; s   ;   0.1% ; of T(1 thr) |   0.5% ; of T(N thr)
+Avg time  (1 thread )     : 0.290801 ; s   ; 55.02 ; MEPS
+Avg time  (7 threads)    : 0.050229 ; s   ; 318.54 ; MEPS
+Avg histogram speedup     : 5.789x
+
+  Parallel efficiency:
+    with nthreads   ( 7) :  82.7%
+Overall correctness       : PASS
+=== Parallel Histogram — Scalability Test (Persistent Thread Pool) ===
+  Elements : 16000000  |  Pivots : 1024  |  Bins : 32  |  Threads : 8  |  Rounds : 10  |  Input : uniform random in [0,nbins) (-tb2)
+  LLC size : 6 MiB  |  Eviction buffer : 18 MiB
+
+
+  --- Round 1: first 8 partitions ---
+   Bin  ;          Lo (inclusive)  ;          Hi (exclusive)  ;         Count
+     0  ;    -9223372036854775808  ;                       0  ;             0
+     1  ;                       0  ;                       1  ;        500000
+     2  ;                       1  ;                       2  ;        500000
+     3  ;                       2  ;                       3  ;        500000
+     4  ;                       3  ;                       4  ;        500000
+     5  ;                       4  ;                       5  ;        500000
+     6  ;                       5  ;                       6  ;        500000
+     7  ;                       6  ;                       7  ;        500000
+  ... (24 more bins not shown)
+
+  Round ;  T(bl_ser) s ;  T(1 thr) s ;  T(N thr) s ;  Speedup ; OK?
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  1     ;     0.000291 ;     0.284055 ;     0.047199 ;    6.018 ; OK
+  2     ;     0.000305 ;     0.290825 ;     0.050733 ;    5.732 ; OK
+  3     ;     0.000266 ;     0.288095 ;     0.048735 ;    5.911 ; OK
+  4     ;     0.000285 ;     0.298536 ;     0.051701 ;    5.774 ; OK
+  5     ;     0.000273 ;     0.290980 ;     0.049465 ;    5.883 ; OK
+  6     ;     0.000266 ;     0.299241 ;     0.051189 ;    5.846 ; OK
+  7     ;     0.000271 ;     0.287866 ;     0.049432 ;    5.823 ; OK
+  8     ;     0.000296 ;     0.289146 ;     0.048409 ;    5.973 ; OK
+  9     ;     0.000269 ;     0.292726 ;     0.049444 ;    5.920 ; OK
+  10    ;     0.000291 ;     0.293316 ;     0.050294 ;    5.832 ; OK
+  ----- ;------------ ;------------ ;------------ ;---------- ; ----
+  AVG   ;     0.000281 ;     0.291479 ;     0.049660 ;    5.869 ; OK
+
+=== Summary ===
+Avg build_limits serial   : 0.000281 ; s   ;   0.1% ; of T(1 thr) |   0.6% ; of T(N thr)
+Avg time  (1 thread )     : 0.291479 ; s   ; 54.89 ; MEPS
+Avg time  (8 threads)    : 0.049660 ; s   ; 322.19 ; MEPS
+Avg histogram speedup     : 5.869x
+
+  Parallel efficiency:
+    with nthreads   ( 8) :  73.4%
+Overall correctness       : PASS
